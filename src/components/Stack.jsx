@@ -1,4 +1,5 @@
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import SectionHead from './SectionHead'
 import styles from './Stack.module.css'
 
 import { FaReact, FaJava, FaGitAlt, FaHtml5, FaCss3Alt, FaDatabase, FaHospital } from 'react-icons/fa'
@@ -10,7 +11,6 @@ import {
 
 const GROUPS = [
   {
-    num: '01',
     title: 'Front-end',
     items: [
       { name: 'React', icon: FaReact, color: '#61DAFB' },
@@ -23,7 +23,6 @@ const GROUPS = [
     ],
   },
   {
-    num: '02',
     title: 'Back-end',
     items: [
       { name: 'Java', icon: FaJava, color: '#F89820' },
@@ -33,7 +32,6 @@ const GROUPS = [
     ],
   },
   {
-    num: '03',
     title: 'Dados',
     items: [
       { name: 'SQL', icon: FaDatabase, color: '#F29111' },
@@ -44,7 +42,6 @@ const GROUPS = [
     ],
   },
   {
-    num: '04',
     title: 'Ferramentas',
     items: [
       { name: 'ERP MV · SOUL / PEP', icon: FaHospital, color: '#6ee7b7' },
@@ -61,27 +58,26 @@ export default function Stack() {
   const [ref, visible] = useScrollReveal()
 
   return (
-    <section ref={ref} className={styles.stack} id="habilidades">
-      <p className={styles.label}>(02) // habilidades</p>
+    <section ref={ref} className="section" id="habilidades">
+      <SectionHead num="02" label="habilidades">
+        O que uso <em>pra construir</em>
+      </SectionHead>
 
-      <div className={`${styles.groups} reveal-stagger zigzag ${visible ? 'visible' : ''}`}>
+      <div className={`${styles.groups} reveal-stagger ${visible ? 'visible' : ''}`}>
         {GROUPS.map((g) => (
-          <div key={g.title} className={styles.group}>
-            <div className={styles.groupHead}>
-              <span className={styles.groupNum}>{g.num}</span>
-              <h3>{g.title}</h3>
-            </div>
-            <div className={styles.chips}>
+          <div key={g.title} className={`glass ${styles.group}`}>
+            <h3>{g.title}</h3>
+            <ul className={styles.chips}>
               {g.items.map((item) => {
                 const Icon = item.icon
                 return (
-                  <div key={item.name} className={styles.chip}>
-                    <Icon className={styles.icon} style={{ color: item.color }} />
-                    <span>{item.name}</span>
-                  </div>
+                  <li key={item.name} className={styles.chip}>
+                    <Icon className={styles.icon} style={{ color: item.color }} aria-hidden="true" />
+                    {item.name}
+                  </li>
                 )
               })}
-            </div>
+            </ul>
           </div>
         ))}
       </div>

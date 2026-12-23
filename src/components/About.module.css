@@ -1,140 +1,24 @@
 .about {
-  padding: 40px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-faint);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 16px;
-}
-
-.text {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.text p {
-  font-size: 14px;
-  color: #777;
-  line-height: 1.8;
-}
-
-.text strong {
-  color: var(--text-primary);
-  font-weight: 500;
-}
-
-.stats {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-}
-
-.stat {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  min-width: 80px;
-  transition: border-color 0.2s;
-}
-
-.stat:hover {
-  border-color: var(--accent);
-}
-
-.statNum {
-  font-family: var(--font-mono);
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.statLabel {
-  font-size: 11px;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-}
-
-.dot {
-  color: var(--text-faint);
-  margin-left: 16px;
-}
-
-@media (max-width: 768px) {
-  .about {
-    padding: 32px 20px;
-  }
-
-  .text p {
-    font-size: 13px;
-  }
-
-  .stats {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .stat {
-    min-width: 80px;
-    flex: 1;
-  }
-}
-
-.coffeeWrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.coffeeLabel {
-  font-size: 11px;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-}
-
-.about {
   display: grid;
   grid-template-columns: 1fr auto;
-  align-items: start;
-  gap: 48px;
-  scroll-margin-top: 80px;
-}
-
-.side {
-  display: flex;
   align-items: center;
-  gap: 24px;
+  gap: clamp(48px, 8vw, 112px);
 }
 
-.sideStats {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+.text { display: flex; flex-direction: column; gap: 18px; max-width: 620px; }
+.text p:not([class]) { color: var(--text-secondary); font-size: 16px; line-height: 1.75; }
+.text strong { color: var(--text-primary); font-weight: 600; }
 
 .hobby {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   font-size: 14px;
-  color: #777;
+  color: var(--text-secondary);
 }
+
+.coffeeWrap { display: flex; align-items: center; gap: 6px; }
+.coffeeLabel { font-family: var(--font-mono); font-size: 12px; }
 
 /* ── CRACHÁ ── */
 .badgeWrap {
@@ -257,19 +141,18 @@
 
 .badgeFields a:hover { color: var(--accent); }
 
-@media (max-width: 768px) {
-  .about { grid-template-columns: 1fr; padding: 32px 20px; }
-  .side { flex-direction: column-reverse; width: 100%; }
-  .sideStats { flex-direction: row; justify-content: center; }
-  .badge { width: min(300px, 100%); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .badge { animation: none; }
 }
 
+@media (max-width: 900px) {
+  .about { grid-template-columns: 1fr; }
+  .badge { width: min(300px, 100%); }
+}
+
+/* ── TERMINAL ── */
 .terminal {
-  width: 380px;
+  width: 100%;
   background: #0c0c0c;
   border: 1px solid #2b2b2b;
   border-radius: 8px;
@@ -335,7 +218,7 @@
 .winClose:hover { background: #c42b1c; color: #fff; }
 
 .termBody {
-  height: 300px;
+  height: 320px;
   padding: 14px 16px;
   font-size: 12.5px;
   line-height: 1.75;
@@ -361,14 +244,8 @@
 }
 @keyframes caretBlink { 50% { opacity: 0; } }
 
-/* mais respiro entre terminal e crachá */
-.side { gap: 56px; }
-.about { gap: 64px; }
 
-@media (max-width: 1100px) {
-  .side { flex-direction: column-reverse; gap: 32px; }
-}
-
-@media (max-width: 768px) {
-  .terminal { width: 100%; }
+@media (max-width: 600px) {
+  .termBody { height: 236px; font-size: 11.5px; }
+  .winCtrls span { width: 32px; }
 }

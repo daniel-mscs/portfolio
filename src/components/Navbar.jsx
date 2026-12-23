@@ -4,16 +4,33 @@ import styles from './Navbar.module.css'
 const EXTS = ['.dev', '.html', '.css', '.js', '.java']
 
 const NAV = [
-  { id: 'sobre', label: 'sobre', num: '01' },
-  { id: 'habilidades', label: 'habilidades', num: '02' },
-  { id: 'projetos', label: 'projetos', num: '03' },
-  { id: 'trajetoria', label: 'trajetória', num: '04' },
-  { id: 'contato', label: 'contato', num: '05' },
+  { id: 'projetos', label: 'projetos' },
+  { id: 'habilidades', label: 'habilidades' },
+  { id: 'sobre', label: 'sobre' },
+  { id: 'trajetoria', label: 'trajetória' },
+  { id: 'contato', label: 'contato' },
 ]
 
 export default function Navbar() {
   const [displayed, setDisplayed] = useState('.dev')
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('')
+
+  // marca no menu a seção que está no meio da tela
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) setActive(e.target.id)
+        else setActive((cur) => (cur === e.target.id ? '' : cur))
+      }),
+      { rootMargin: '-50% 0px -50% 0px' }
+    )
+    NAV.forEach((n) => {
+      const el = document.getElementById(n.id)
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     let timeout
@@ -60,16 +77,16 @@ export default function Navbar() {
   return (
     <>
       <nav className={styles.nav}>
-        <div className={styles.logo}>
+        <a href="#hero" className={styles.logo} aria-label="Daniel Alves, início">
           daniel<span className={styles.ext}>{displayed}</span>
           <span className={styles.cursor} />
-        </div>
+        </a>
 
         <ul className={styles.links}>
           {NAV.map((n) => (
             <li key={n.id}>
-              <a href={`#${n.id}`}>
-                <span className={styles.num}>{n.num}</span> {n.label}
+              <a href={`#${n.id}`} aria-current={active === n.id ? 'true' : undefined}>
+                {n.label}
               </a>
             </li>
           ))}
@@ -88,6 +105,7 @@ export default function Navbar() {
           className={styles.hamburger}
           onClick={() => setOpen(!open)}
           aria-label="Menu"
+          aria-expanded={open}
         >
           <span className={`${styles.bar} ${open ? styles.bar1Open : ''}`} />
           <span className={`${styles.bar} ${open ? styles.bar2Open : ''}`} />
@@ -101,7 +119,7 @@ export default function Navbar() {
           {NAV.map((n) => (
             <li key={n.id}>
               <a href={`#${n.id}`} onClick={handleLink}>
-                <span className={styles.num}>{n.num}</span> {n.label}
+                {n.label}
               </a>
             </li>
           ))}

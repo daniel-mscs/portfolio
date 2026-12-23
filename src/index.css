@@ -5,23 +5,26 @@
 }
 
 :root {
-  --bg: #0a0a0a;
-  --bg-card: #111111;
-  --bg-hover: #1a1a1a;
-  --border: #1a1a1a;
-  --border-hover: #333333;
+  --bg: #070909;
+  --bg-card: #0f1212;
+  --bg-hover: #161a1a;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
   --text-primary: #e5e5e5;
-  --text-secondary: #888888;
-  --text-muted: #555555;
-  --text-faint: #7a7a7a;
+  --text-secondary: #a3abab;
+  --text-muted: #8a9292;
+  --text-faint: #7f8787;
   --accent: #6ee7b7;
   --accent-dark: #0a0a0a;
   --font-sans: 'Inter', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Inter', sans-serif;
+  --gutter: max(24px, calc((100% - 1160px) / 2));
   --font-mono: 'JetBrains Mono', monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 68px;
   overflow-x: clip;
 }
 
@@ -51,9 +54,71 @@ img {
   display: block;
 }
 
-main {
-  max-width: 1280px;
-  margin: 0 auto;
+.section {
+  padding: clamp(72px, 10vw, 128px) var(--gutter);
+}
+
+em { font-style: normal; color: var(--accent); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── PEÇAS COMPARTILHADAS ── */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.6vw, 54px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  max-width: 18ch;
+}
+
+.section-head { margin-bottom: clamp(32px, 4vw, 48px); }
+
+.glass {
+  background: rgba(17, 21, 21, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  transition: border-color 0.3s, background 0.3s, translate 0.3s;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 600;
+  transition: translate 0.2s, box-shadow 0.25s, border-color 0.25s, background 0.25s, color 0.25s;
+}
+.btn:hover { translate: 0 -2px; }
+.btn-primary { background: var(--accent); color: var(--accent-dark); }
+.btn-primary:hover { box-shadow: 0 10px 34px rgba(110, 231, 183, 0.32); }
+.btn-ghost { background: rgba(255, 255, 255, 0.04); border-color: var(--border-hover); color: var(--text-primary); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.starfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
 }
 
 /* ── SCROLL REVEAL ── */
@@ -92,23 +157,13 @@ main {
   }
 }
 
-@media (max-width: 768px) {
-  main {
-    max-width: 100%;
-    padding: 0;
-  }
-}
-
 /* ── ENTRADAS PELOS LADOS ── */
 .reveal.from-left:not(.visible) { translate: -70px 0; }
 .reveal.from-right:not(.visible) { translate: 70px 0; }
 .reveal.zoom:not(.visible) { scale: 0.92; }
 .reveal { transition-property: opacity, translate, filter, scale; }
 
-.reveal-stagger.zigzag > *:nth-child(odd) { translate: -50px 0; }
-.reveal-stagger.zigzag > *:nth-child(even) { translate: 50px 0; }
 .reveal-stagger.slide-left > * { translate: -40px 0; }
-.reveal-stagger.zigzag.visible > *,
 .reveal-stagger.slide-left.visible > * { translate: 0 0; }
 
 /* ── PROGRESSO DO SCROLL ── */
@@ -136,4 +191,16 @@ main {
   padding: 4px 10px;
 }
 
-main, nav, footer { position: relative; z-index: 1; }
+main, footer { position: relative; z-index: 1; }
+
+@media (max-width: 768px) {
+  .scroll-pct { display: none; }
+}
+
+/* por último: vence as entradas pelos lados */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal.reveal, .reveal-stagger.reveal-stagger > * {
+    opacity: 1; translate: 0 0; scale: 1; filter: none; transition: none;
+  }
+}

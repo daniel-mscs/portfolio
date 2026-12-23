@@ -1,4 +1,5 @@
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import SectionHead from './SectionHead'
 import styles from './Timeline.module.css'
 
 const WORK = [
@@ -9,7 +10,7 @@ const WORK = [
     bullets: [
       'Sistema de agendamento e gestão da Rezenha Barbearia, em uso pelo cliente',
       'Landing pages e propostas para negócios locais',
-      'SaaS de agendamento multiempresa em construção',
+      'Nukze, SaaS de site e agendamento multiempresa',
     ],
   },
   {
@@ -41,43 +42,46 @@ const EDU = [
   },
 ]
 
-function Item({ item, index }) {
+function Item({ item }) {
+  const current = item.date.includes('Atual') || item.status === 'cursando'
   return (
     <li className={styles.item}>
-      <span className={styles.dot}>{index + 1}</span>
-      <div className={styles.date}>{item.date}</div>
-      <h3 className={styles.role}>{item.role}</h3>
-      <div className={styles.place}>{item.place}</div>
-      {item.status && <span className={styles.status}>{item.status}</span>}
-      {item.bullets && (
-        <ul className={styles.bullets}>
-          {item.bullets.map((b) => <li key={b}>{b}</li>)}
-        </ul>
-      )}
+      <span className={`${styles.dot} ${current ? styles.dotOn : ''}`} aria-hidden="true" />
+      <div className={`glass ${styles.card}`}>
+        <div className={styles.date}>
+          {item.date}
+          {item.status && <span className={styles.status}>{item.status}</span>}
+        </div>
+        <h4 className={styles.role}>{item.role}</h4>
+        <div className={styles.place}>{item.place}</div>
+        {item.bullets && (
+          <ul className={styles.bullets}>
+            {item.bullets.map((b) => <li key={b}>{b}</li>)}
+          </ul>
+        )}
+      </div>
     </li>
   )
 }
 
 export default function Timeline() {
-  const [ref, visible] = useScrollReveal(0.1)
+  const [ref, visible] = useScrollReveal()
 
   return (
-    <section ref={ref} id="trajetoria" className={styles.timeline}>
-      <p className={styles.label}>(04) // trajetória</p>
+    <section ref={ref} id="trajetoria" className="section">
+      <SectionHead num="04" label="trajetória">
+        De onde venho, <em>pra onde vou</em>
+      </SectionHead>
 
       <div className={styles.cols}>
-        <div>
-          <h4 className={styles.colTitle}>Experiência</h4>
-          <ol className={`${styles.list} reveal-stagger slide-left ${visible ? 'visible' : ''}`}>
-            {WORK.map((w, i) => <Item key={w.role} item={w} index={i} />)}
-          </ol>
-        </div>
-        <div>
-          <h4 className={styles.colTitle}>Formação</h4>
-          <ol className={`${styles.list} reveal-stagger slide-left ${visible ? 'visible' : ''}`}>
-            {EDU.map((e, i) => <Item key={e.role} item={e} index={i} />)}
-          </ol>
-        </div>
+        {[['Experiência', WORK], ['Formação', EDU]].map(([title, items]) => (
+          <div key={title}>
+            <h3 className={styles.colTitle}>{title}</h3>
+            <ol className={`${styles.list} reveal-stagger slide-left ${visible ? 'visible' : ''}`}>
+              {items.map((it) => <Item key={it.role} item={it} />)}
+            </ol>
+          </div>
+        ))}
       </div>
     </section>
   )

@@ -33,14 +33,15 @@ Hoje meu foco é **back-end com Java e Spring Boot**, e busco uma vaga de **est�
 | Seção | Destaque |
 | --- | --- |
 | **00 · Hero** | Terminal estilo Windows com comandos sendo digitados em loop |
-| **01 · Sobre** | Crachá que balança, com dados de contato |
-| **02 · Habilidades** | Front-end, Back-end, Dados e Ferramentas, entrando em zigue-zague |
-| **03 · Projetos** | Scroll horizontal fixado, com barra de progresso, mockup de navegador ou celular e lightbox para ampliar |
+| **01 · Projetos** | Case em destaque, números, filtros por área e cartões que abrem os detalhes |
+| **02 · Habilidades** | Front-end, Back-end, Dados e Ferramentas |
+| **03 · Sobre** | Crachá que balança, com dados de contato |
 | **04 · Trajetória** | Linha do tempo de experiência e formação |
-| **05 · Contato** | Cartões de e-mail, WhatsApp, LinkedIn e GitHub |
+| **05 · Contato** | Chamada para conversar, currículo e links |
 
 **Detalhes de interação**
 
+- Céu estrelado em canvas, com parallax no scroll
 - Seções reveladas no scroll, com entradas pelos lados e em sequência
 - Brilho que segue o mouse e explosão de partículas e símbolos de código no clique
 - Barra e contador de progresso de leitura
@@ -52,6 +53,7 @@ Hoje meu foco é **back-end com Java e Spring Boot**, e busco uma vaga de **est�
 | Projeto | O que resolve | Stack | Status |
 | --- | --- | --- | --- |
 | [**Rezenha Barbearia**](https://barbeariarezenha.com.br) | Agendamento online, painel de gestão e lembretes automáticos no WhatsApp | React · Supabase · WhatsApp API | 🟢 em uso pelo cliente |
+| [**Nukze**](https://nukze.com.br) | Site sob medida, agendamento online e lembretes no WhatsApp para pequenos negócios | React · Supabase · Cloudflare | 🟢 no ar |
 | [**DayForge**](https://dayforge-web.vercel.app) | Treino, cardio, rotina e sono num app só, com avatar RPG | React · Supabase · Capacitor | 🟢 no ar · Android |
 | [**Aferi**](https://aferi-saude.vercel.app) | Registro de pressão, glicemia e peso, com PDF para levar ao médico | React · Firebase · PWA | 🟢 no ar |
 | [**TurnoZen**](https://github.com/daniel-mscs/turnozen) | Escala de plantões para quem tem mais de um emprego | React · Supabase · Capacitor | ⚪ desativado |
@@ -80,16 +82,20 @@ npm run preview
 ```
 src/
 ├── components/
-│   ├── Navbar.jsx        # menu numerado + logo digitando
+│   ├── Navbar.jsx        # menu com seção ativa + logo digitando
 │   ├── Hero.jsx          # apresentação + terminal
 │   ├── About.jsx         # sobre + crachá + componente Terminal
 │   ├── Stack.jsx         # habilidades em grupos
-│   ├── Projects.jsx      # scroll horizontal + lightbox
+│   ├── Projects.jsx      # destaque, filtros, grade e detalhes
+│   ├── SectionHead.jsx   # título padrão das seções
+│   ├── Starfield.jsx     # fundo estrelado
 │   ├── Timeline.jsx      # experiência e formação
 │   ├── Contact.jsx       # cartões de contato
 │   ├── Footer.jsx
 │   ├── CursorFX.jsx      # brilho e partículas do cursor
 │   └── ScrollProgress.jsx
+├── data/
+│   └── projects.js       # lista de projetos: edite aqui
 ├── hooks/
 │   └── useScrollReveal.js
 ├── assets/               # prints dos projetos

@@ -1,6 +1,6 @@
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import styles from './Contact.module.css'
-import { FaGithub, FaLinkedin, FaWhatsapp, FaEnvelope } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaWhatsapp, FaEnvelope, FaFileDownload } from 'react-icons/fa'
 
 const LINKS = [
   { label: 'E-mail', value: 'daniel.mth1996@gmail.com', icon: FaEnvelope, color: '#F5A623', href: 'mailto:daniel.mth1996@gmail.com' },
@@ -13,16 +13,27 @@ export default function Contact() {
   const [ref, visible] = useScrollReveal()
 
   return (
-    <section ref={ref} className={styles.contact} id="contato">
-      <p className={styles.label}>(05) // contato</p>
-      <h2 className={styles.title}>Vamos trabalhar juntos?</h2>
-      <p className={styles.desc}>Aberto a estágio, vaga júnior e projetos freelance</p>
+    <section ref={ref} className={`section ${styles.contact}`} id="contato">
+      <p className="eyebrow">(05) // contato</p>
+      <h2 className={styles.title}>
+        Tem uma vaga ou um problema pra resolver? <em>Vamos conversar.</em>
+      </h2>
+      <p className={styles.desc}>Aberto a estágio, vaga júnior e projetos freelance.</p>
+
+      <div className={styles.actions}>
+        <a href={LINKS[1].href} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+          <FaWhatsapp aria-hidden="true" /> Chamar no WhatsApp
+        </a>
+        <a href="/curriculo.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+          <FaFileDownload aria-hidden="true" /> Baixar currículo
+        </a>
+      </div>
 
       <div className={`${styles.cards} reveal-stagger ${visible ? 'visible' : ''}`}>
         {LINKS.map((l) => {
           const Icon = l.icon
           return (
-            <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={styles.card}>
+            <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={`glass ${styles.card}`}>
               <Icon className={styles.cardIcon} style={{ color: l.color }} />
               <div>
                 <span className={styles.cardLabel}>{l.label}</span>
@@ -33,10 +44,6 @@ export default function Contact() {
           )
         })}
       </div>
-
-      <a href="/curriculo.pdf" target="_blank" rel="noopener noreferrer" className={styles.cv}>
-        baixar currículo (PDF)
-      </a>
     </section>
   )
 }
