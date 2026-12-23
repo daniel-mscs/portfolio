@@ -3,7 +3,7 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 import { PROJECTS, DEMOS } from '../data/projects'
 import SectionHead from './SectionHead'
 import styles from './Projects.module.css'
-import { FaBarcode, FaCalendarAlt, FaExternalLinkAlt, FaGithub, FaRegClock, FaTimes } from 'react-icons/fa'
+import { FaBarcode, FaExternalLinkAlt, FaGithub, FaRegClock, FaTimes } from 'react-icons/fa'
 import { SiSpringboot } from 'react-icons/si'
 
 const [FEATURED, ...REST] = PROJECTS
@@ -21,7 +21,7 @@ const STATS = [
   { value: PROJECTS.filter((p) => p.code).length, label: 'com código aberto' },
 ]
 
-const ICONS = { barcode: FaBarcode, calendar: FaCalendarAlt, spring: SiSpringboot }
+const ICONS = { barcode: FaBarcode, spring: SiSpringboot }
 
 const byFilter = (id) => (id === 'todos' ? REST : REST.filter((p) => p.category === id))
 

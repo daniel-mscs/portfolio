@@ -1,3 +1,4 @@
+import nukze from '../assets/nukze.webp'
 import rezenha from '../assets/rezenha.webp'
 import thaimax from '../assets/thaimax.webp'
 import turnozen from '../assets/turnozen.webp'
@@ -28,6 +29,21 @@ export const PROJECTS = [
       { title: 'Painel de gestão', text: 'O dono gerencia barbeiros, horários e clientes num lugar só.' },
       { title: 'WhatsApp automático', text: 'Confirmações e lembretes saem pela API oficial da Meta.' },
     ],
+  },
+  {
+    name: 'Nukze',
+    category: 'negocios',
+    summary: 'O sistema do Rezenha virou produto: site sob medida, agenda online e lembrete no WhatsApp pra quem atende com hora marcada.',
+    kind: 'Produto próprio',
+    status: 'no ar',
+    title: 'SaaS de site e agendamento pra pequenos negócios',
+    desc: 'Depois do Rezenha, percebi que toda barbearia, estúdio de tatuagem e manicure tem o mesmo problema de agenda. Transformei aquele sistema num produto multiempresa: cada negócio ganha o próprio site, com agendamento 24 horas e painel de gestão, num banco compartilhado com os dados isolados por empresa. Os planos vão da vitrine simples até a automação no WhatsApp. Cuido de toda a parte técnica.',
+    forWho: 'barbearias, estúdios de tatuagem, salões, estética e outros negócios que atendem com hora marcada.',
+    tags: ['React', 'Supabase', 'Multi-tenant', 'WhatsApp API', 'Cloudflare'],
+    image: nukze,
+    live: 'https://nukze.com.br',
+    code: null,
+    domain: 'nukze.com.br',
   },
   {
     name: 'DayForge',
@@ -103,21 +119,6 @@ export const PROJECTS = [
     live: null,
     code: 'https://github.com/daniel-mscs/holandesvoador',
     domain: 'fora do ar',
-  },
-  {
-    name: 'SaaS de agendamento',
-    category: 'negocios',
-    summary: 'O sistema do Rezenha virando produto: cada negócio com o próprio site e agenda.',
-    icon: 'calendar',
-    kind: 'Produto próprio · nome em definição',
-    status: 'em construção',
-    title: 'SaaS de agendamento pra pequenos negócios',
-    desc: 'Depois do Rezenha, percebi que toda barbearia, estúdio de tatuagem e manicure tem o mesmo problema de agenda. Estou transformando aquele sistema num produto multiempresa: cada negócio ganha o próprio site e agenda, com um banco compartilhado. Os planos vão da vitrine simples até a automação no WhatsApp.',
-    forWho: 'barbearias, estúdios de tatuagem e manicures que querem agendamento online sem pagar caro.',
-    tags: ['React', 'Vite', 'Supabase', 'Multi-tenant', 'WhatsApp API'],
-    live: null,
-    code: null,
-    domain: 'em breve',
   },
   {
     name: 'CadastroDeNinjas',

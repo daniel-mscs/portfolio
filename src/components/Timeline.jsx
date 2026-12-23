@@ -10,7 +10,7 @@ const WORK = [
     bullets: [
       'Sistema de agendamento e gestão da Rezenha Barbearia, em uso pelo cliente',
       'Landing pages e propostas para negócios locais',
-      'SaaS de agendamento multiempresa em construção',
+      'Nukze, SaaS de site e agendamento multiempresa',
     ],
   },
   {

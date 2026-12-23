@@ -53,6 +53,7 @@ Hoje meu foco é **back-end com Java e Spring Boot**, e busco uma vaga de **est�
 | Projeto | O que resolve | Stack | Status |
 | --- | --- | --- | --- |
 | [**Rezenha Barbearia**](https://barbeariarezenha.com.br) | Agendamento online, painel de gestão e lembretes automáticos no WhatsApp | React · Supabase · WhatsApp API | 🟢 em uso pelo cliente |
+| [**Nukze**](https://nukze.com.br) | Site sob medida, agendamento online e lembretes no WhatsApp para pequenos negócios | React · Supabase · Cloudflare | 🟢 no ar |
 | [**DayForge**](https://dayforge-web.vercel.app) | Treino, cardio, rotina e sono num app só, com avatar RPG | React · Supabase · Capacitor | 🟢 no ar · Android |
 | [**Aferi**](https://aferi-saude.vercel.app) | Registro de pressão, glicemia e peso, com PDF para levar ao médico | React · Firebase · PWA | 🟢 no ar |
 | [**TurnoZen**](https://github.com/daniel-mscs/turnozen) | Escala de plantões para quem tem mais de um emprego | React · Supabase · Capacitor | ⚪ desativado |

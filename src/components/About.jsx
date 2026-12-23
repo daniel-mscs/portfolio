@@ -137,7 +137,7 @@ const TERM = [
   { cmd: 'Get-Content .\\foco.txt' },
   { out: 'Back-end com Java + Spring Boot' },
   { cmd: 'ls .\\projetos' },
-  { out: 'rezenha  dayforge  aferi  turnozen  ninjas  +4' },
+  { out: 'rezenha  nukze  dayforge  aferi  ninjas  +4' },
   { cmd: 'java --version' },
   { out: 'openjdk 25' },
   { cmd: 'git commit -m "aprendendo todo dia"' },
