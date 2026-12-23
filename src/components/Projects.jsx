@@ -1,12 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { useScrollReveal } from '../hooks/useScrollReveal'
 import { PROJECTS, DEMOS } from '../data/projects'
-import SectionHead from './SectionHead'
+import PageLayout from './PageLayout'
 import styles from './Projects.module.css'
 import { FaBarcode, FaExternalLinkAlt, FaGithub, FaRegClock, FaTimes } from 'react-icons/fa'
 import { SiSpringboot } from 'react-icons/si'
-
-const [FEATURED, ...REST] = PROJECTS
 
 const FILTERS = [
   { id: 'todos', label: 'Todos' },
@@ -15,15 +12,9 @@ const FILTERS = [
   { id: 'estudos', label: 'Estudos' },
 ]
 
-const STATS = [
-  { value: PROJECTS.length + DEMOS.length, label: 'projetos feitos' },
-  { value: [...PROJECTS, ...DEMOS].filter((p) => p.live).length, label: 'no ar pra testar' },
-  { value: PROJECTS.filter((p) => p.code).length, label: 'com código aberto' },
-]
-
 const ICONS = { barcode: FaBarcode, spring: SiSpringboot }
 
-const byFilter = (id) => (id === 'todos' ? REST : REST.filter((p) => p.category === id))
+const byFilter = (id) => (id === 'todos' ? PROJECTS : PROJECTS.filter((p) => p.category === id))
 
 function Status({ status }) {
   const tone = status.startsWith('no ar') ? styles.live : status.startsWith('em ') ? styles.build : ''
@@ -89,35 +80,6 @@ function Media({ p }) {
   return <div className={`${styles.media} ${styles.mediaIcon}`}><Icon aria-hidden="true" /></div>
 }
 
-function Featured({ p }) {
-  const [ref, visible] = useScrollReveal()
-  return (
-    <article ref={ref} className={`${styles.featured} reveal ${visible ? 'visible' : ''}`}>
-      <a href={p.live} target="_blank" rel="noopener noreferrer" className={styles.featuredShot} aria-label={`Abrir ${p.name}`}>
-        <Browser p={p} />
-      </a>
-      <div>
-        <Status status={p.status} />
-        <h3 className={styles.featuredName}>{p.name}</h3>
-        <p className={styles.featuredDesc}>
-          Os horários eram marcados na conversa do WhatsApp e a agenda organizada na mão.
-          Hoje a barbearia roda num sistema próprio, usado no dia a dia pelo dono e pela equipe.
-        </p>
-        <ul className={styles.highlights}>
-          {p.highlights.map((h) => (
-            <li key={h.title}>
-              <strong>{h.title}</strong>
-              <span>{h.text}</span>
-            </li>
-          ))}
-        </ul>
-        <Tags tags={p.tags} />
-        <Links p={p} />
-      </div>
-    </article>
-  )
-}
-
 function Details({ p, onClose }) {
   const ref = useRef(null)
 
@@ -146,9 +108,14 @@ function Details({ p, onClose }) {
           : p.image && <Browser p={p} />}
         <div className={styles.dialogText}>
           <p className={styles.kind}>{p.kind} <Status status={p.status} /></p>
-          <h3 id="projeto-titulo" className={styles.featuredName}>{p.name}</h3>
+          <h2 id="projeto-titulo">{p.name}</h2>
           <p className={styles.dialogTitle}>{p.title}</p>
           <p>{p.desc}</p>
+          {p.highlights && (
+            <ul className={styles.highlights}>
+              {p.highlights.map((h) => <li key={h.title}><strong>{h.title}.</strong> {h.text}</li>)}
+            </ul>
+          )}
           <p><strong>Pra quem:</strong> {p.forWho}</p>
           <Tags tags={p.tags} />
           <Links p={p} />
@@ -164,60 +131,46 @@ export default function Projects() {
   const shown = byFilter(filter)
 
   return (
-    <section className="section" id="projetos">
-      <div className={styles.head}>
-        <SectionHead num="01" label="projetos">
-          Feitos pra <em>gente usar</em>, não pra ficar no repositório
-        </SectionHead>
-        <dl className={styles.stats}>
-          {STATS.map((s) => (
-            <div key={s.label}>
-              <dt>{s.label}</dt>
-              <dd>{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      <Featured p={FEATURED} />
-
+    <PageLayout title="Projetos" intro="Clique num projeto pra ver o problema, a solução e o código.">
       <div className={styles.filters} role="group" aria-label="Filtrar projetos">
         {FILTERS.map((f) => (
           <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
-            {f.label} <span>{byFilter(f.id).length}</span>
+            {f.label}
           </button>
         ))}
       </div>
 
-      <div className={styles.grid} data-filter={filter}>
+      <div className={styles.grid}>
         {shown.map((p) => (
-          <article key={p.name} className={`glass ${styles.card}`}>
+          <article key={p.name} className={styles.card}>
             <Media p={p} />
-            <div className={styles.cardBody}>
-              <p className={styles.kind}>{p.kind.split(' · ')[0]} <Status status={p.status} /></p>
-              <h3>
+            <div className={styles.cardHead}>
+              <h2>
                 <button type="button" className={styles.cardOpen} onClick={() => setOpen(p)}>{p.name}</button>
-              </h3>
-              <p className={styles.cardDesc}>{p.summary}</p>
-              <Tags tags={p.tags.slice(0, 4)} />
+              </h2>
+              <Status status={p.status} />
             </div>
+            <p>{p.title}</p>
           </article>
         ))}
       </div>
 
-      <h3 className={styles.demosTitle}>Sites demonstrativos</h3>
-      <p className={styles.demosDesc}>Landing pages e propostas que criei para negócios locais.</p>
-      <div className={styles.demos}>
-        {DEMOS.map((d) => (
-          <a key={d.name} href={d.live} target="_blank" rel="noopener noreferrer" className={`glass ${styles.demo}`}>
-            <img src={d.image} alt="" loading="lazy" />
-            <strong>{d.name}</strong>
-            <span>{d.note}</span>
-          </a>
-        ))}
-      </div>
+      <section className={styles.demos}>
+        <h2>Sites demonstrativos</h2>
+        <ul>
+          {DEMOS.map((d) => (
+            <li key={d.name}>
+              <a href={d.live} target="_blank" rel="noopener noreferrer">
+                <img src={d.image} alt="" loading="lazy" />
+                <span><strong>{d.name}</strong><small>{d.note}</small></span>
+                <FaExternalLinkAlt aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {open && <Details p={open} onClose={() => setOpen(null)} />}
-    </section>
+    </PageLayout>
   )
 }

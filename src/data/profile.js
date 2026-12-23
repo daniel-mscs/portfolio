@@ -1,7 +1,3 @@
-import { useScrollReveal } from '../hooks/useScrollReveal'
-import SectionHead from './SectionHead'
-import styles from './Stack.module.css'
-
 import { FaReact, FaJava, FaGitAlt, FaHtml5, FaCss3Alt, FaDatabase, FaHospital } from 'react-icons/fa'
 import {
   SiVite, SiSupabase, SiSpringboot, SiJavascript, SiVercel, SiTypescript,
@@ -9,7 +5,10 @@ import {
   SiCloudinary, SiPostman,
 } from 'react-icons/si'
 
-const GROUPS = [
+
+export const WHATSAPP = 'https://wa.me/5555991975065?text=Olá%20Daniel,%20vim%20pelo%20seu%20portfólio!'
+
+export const SKILLS = [
   {
     title: 'Front-end',
     items: [
@@ -54,33 +53,42 @@ const GROUPS = [
   },
 ]
 
-export default function Stack() {
-  const [ref, visible] = useScrollReveal()
+export const WORK = [
+  {
+    date: 'Set 2026 — Atual',
+    role: 'Desenvolvedor Web Freelancer',
+    place: 'Autônomo · Santa Maria, RS',
+    bullets: [
+      'Sistema de agendamento e gestão da Rezenha Barbearia, em uso pelo cliente',
+      'Landing pages e propostas para negócios locais',
+      'Nukze, SaaS de site e agendamento multiempresa',
+    ],
+  },
+  {
+    date: 'Ago 2018 — Atual',
+    role: 'Técnico de Enfermagem',
+    place: 'Complexo Hospitalar Astrogildo de Azevedo · Santa Maria, RS',
+    bullets: [
+      'Uso diário do ERP MV PEP: prontuário eletrônico, prescrições e evolução',
+      'Farmácia hospitalar com o módulo MV SOUL: estoque e dispensação',
+      'Suporte a novos colaboradores no uso dos sistemas',
+      'Promovido internamente após concluir o curso técnico',
+      'Vivência que inspirou o TurnoZen e o Aferi',
+    ],
+  },
+]
 
-  return (
-    <section ref={ref} className="section" id="habilidades">
-      <SectionHead num="02" label="habilidades">
-        O que uso <em>pra construir</em>
-      </SectionHead>
-
-      <div className={`${styles.groups} reveal-stagger ${visible ? 'visible' : ''}`}>
-        {GROUPS.map((g) => (
-          <div key={g.title} className={`glass ${styles.group}`}>
-            <h3>{g.title}</h3>
-            <ul className={styles.chips}>
-              {g.items.map((item) => {
-                const Icon = item.icon
-                return (
-                  <li key={item.name} className={styles.chip}>
-                    <Icon className={styles.icon} style={{ color: item.color }} aria-hidden="true" />
-                    {item.name}
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
+export const EDU = [
+  {
+    date: 'Out 2025 — 2029',
+    role: 'Engenharia de Software',
+    place: 'UNOPAR',
+    status: 'cursando',
+  },
+  {
+    date: '2026',
+    role: 'Imersão IA em Engenharia de Software',
+    place: 'Alura',
+    status: 'concluído',
+  },
+]
