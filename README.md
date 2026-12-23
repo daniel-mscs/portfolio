@@ -30,23 +30,16 @@ Hoje meu foco é **back-end com Java e Spring Boot**, e busco uma vaga de **est�
 
 ## ✨ O que tem no site
 
-| Seção | Destaque |
+Minimalista na entrada, completo por dentro.
+
+| Página | Conteúdo |
 | --- | --- |
-| **00 · Hero** | Terminal estilo Windows com comandos sendo digitados em loop |
-| **01 · Projetos** | Case em destaque, números, filtros por área e cartões que abrem os detalhes |
-| **02 · Habilidades** | Front-end, Back-end, Dados e Ferramentas |
-| **03 · Sobre** | Crachá que balança, com dados de contato |
-| **04 · Trajetória** | Linha do tempo de experiência e formação |
-| **05 · Contato** | Chamada para conversar, currículo e links |
+| **Início** | Foto, nome, contatos e quatro cartões |
+| **Projetos** (`#projetos`) | Grade com filtro; cada projeto abre com problema, público, stack e links |
+| **Sobre** (`#sobre`) | História, habilidades e trajetória |
 
-**Detalhes de interação**
-
-- Céu estrelado em canvas, com parallax no scroll
-- Seções reveladas no scroll, com entradas pelos lados e em sequência
-- Brilho que segue o mouse e explosão de partículas e símbolos de código no clique
-- Barra e contador de progresso de leitura
-- Logo com extensão digitando (`.dev` → `.html` → `.css` → `.js` → `.java`)
-- Respeita `prefers-reduced-motion` e tem layout próprio para celular
+- Fundo estrelado leve em canvas e logo com extensão digitando
+- Respeita `prefers-reduced-motion` e funciona pelo teclado
 
 ## 🗂️ Projetos em destaque
 
@@ -81,25 +74,20 @@ npm run preview
 
 ```
 src/
+├── App.jsx               # troca de página pelo hash da URL
 ├── components/
-│   ├── Navbar.jsx        # menu com seção ativa + logo digitando
-│   ├── Hero.jsx          # apresentação + terminal
-│   ├── About.jsx         # sobre + crachá + componente Terminal
-│   ├── Stack.jsx         # habilidades em grupos
-│   ├── Projects.jsx      # destaque, filtros, grade e detalhes
-│   ├── SectionHead.jsx   # título padrão das seções
-│   ├── Starfield.jsx     # fundo estrelado
-│   ├── Timeline.jsx      # experiência e formação
-│   ├── Contact.jsx       # cartões de contato
-│   ├── Footer.jsx
-│   ├── CursorFX.jsx      # brilho e partículas do cursor
-│   └── ScrollProgress.jsx
+│   ├── Home.jsx          # página inicial
+│   ├── Projects.jsx      # grade, filtros e detalhes
+│   ├── About.jsx         # história, habilidades e trajetória
+│   ├── PageLayout.jsx    # topo e rodapé das páginas internas
+│   ├── Logo.jsx
+│   ├── Socials.jsx
+│   └── Starfield.jsx     # fundo estrelado
 ├── data/
-│   └── projects.js       # lista de projetos: edite aqui
-├── hooks/
-│   └── useScrollReveal.js
+│   ├── projects.js       # projetos: edite aqui
+│   └── profile.js        # habilidades, experiência e formação
 ├── assets/               # prints dos projetos
-└── index.css             # variáveis, reveal e animações globais
+└── index.css             # variáveis e estilos globais
 ```
 
 ## 📬 Contato

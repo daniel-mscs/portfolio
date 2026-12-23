@@ -14,6 +14,7 @@ import atelier from '../assets/atelier.webp'
 export const PROJECTS = [
   {
     name: 'Rezenha Barbearia',
+    category: 'negocios',
     kind: 'Cliente',
     status: 'no ar · em uso',
     title: 'Agendamento e gestão para barbearia',
@@ -33,7 +34,6 @@ export const PROJECTS = [
   {
     name: 'Nukze',
     category: 'negocios',
-    summary: 'O sistema do Rezenha virou produto: site sob medida, agenda online e lembrete no WhatsApp pra quem atende com hora marcada.',
     kind: 'Produto próprio',
     status: 'no ar',
     title: 'SaaS de site e agendamento pra pequenos negócios',
@@ -48,7 +48,6 @@ export const PROJECTS = [
   {
     name: 'DayForge',
     category: 'saude',
-    summary: 'Treino, cardio, rotina, sono e medidas num app só, com um avatar RPG que evolui com a tua constância.',
     kind: 'Projeto próprio',
     status: 'no ar · Android',
     title: 'App de saúde e performance pra quem treina',
@@ -63,7 +62,6 @@ export const PROJECTS = [
   {
     name: 'Aferi',
     category: 'saude',
-    summary: 'Registra pressão, glicemia e peso em casa e gera um PDF pronto pra mostrar ao médico.',
     kind: 'Projeto próprio',
     status: 'no ar',
     title: 'Diário de saúde pra levar na consulta',
@@ -78,7 +76,6 @@ export const PROJECTS = [
   {
     name: 'TurnoZen',
     category: 'saude',
-    summary: 'Junta a escala de vários empregos num calendário e calcula o descanso entre os plantões.',
     kind: 'Projeto próprio',
     status: 'desativado',
     title: 'Escala de plantões pra quem tem mais de um emprego',
@@ -93,7 +90,6 @@ export const PROJECTS = [
   {
     name: 'Yasmim Tattoo',
     category: 'negocios',
-    summary: 'Site com galeria e painel onde a própria tatuadora sobe e reordena os trabalhos.',
     kind: 'Freelance',
     status: 'demonstrativo',
     title: 'Site com portfólio que a própria tatuadora atualiza',
@@ -108,7 +104,6 @@ export const PROJECTS = [
   {
     name: 'Estoque Holandês Voador',
     category: 'negocios',
-    summary: 'PWA que usa a câmera do celular como leitor de código de barras pra controlar o estoque.',
     icon: 'barcode',
     kind: 'Projeto próprio',
     status: 'fora do ar',
@@ -123,7 +118,6 @@ export const PROJECTS = [
   {
     name: 'CadastroDeNinjas',
     category: 'estudos',
-    summary: 'Meu laboratório de back-end: API em camadas com JPA, H2 e migrations com Flyway.',
     icon: 'spring',
     kind: 'Estudo',
     status: 'em andamento',
@@ -138,7 +132,6 @@ export const PROJECTS = [
   {
     name: 'Atelier Vane',
     category: 'estudos',
-    summary: 'Site de ateliê com painel de edição, feito na Imersão IA da Alura.',
     kind: 'Imersão IA · Alura',
     status: 'no ar',
     title: 'Portfólio editável feito com IA',
