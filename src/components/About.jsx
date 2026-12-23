@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import SectionHead from './SectionHead'
 import styles from './About.module.css'
-import avatar from '../assets/avatar.png'
+import avatar from '../assets/avatar.webp'
 
 function CoffeeCup() {
   const [fill, setFill] = useState(0)
@@ -153,6 +154,10 @@ export function Terminal({ run }) {
 
   useEffect(() => {
     if (!run) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setLines(TERM)
+      return
+    }
     let alive = true
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -221,12 +226,14 @@ export default function About() {
     <section
       ref={ref}
       id="sobre"
-      className={styles.about}
+      className={`section ${styles.about}`}
     >
       <div className={`${styles.text} reveal from-left ${visible ? 'visible' : ''}`}>
-        <p className={styles.label}>(01) // sobre</p>
+        <SectionHead num="03" label="sobre">
+          O hospital me ensinou a <em>resolver problema de gente.</em>
+        </SectionHead>
         <p>
-          Há mais de <strong>6 anos no Complexo Hospitalar Astrogildo de Azevedo</strong>, hoje como técnico de enfermagem, e estudante de{' '}
+          Desde 2018 no <strong>Complexo Hospitalar Astrogildo de Azevedo</strong>, hoje como técnico de enfermagem, e estudante de{' '}
           <strong>Engenharia de Software</strong> na UNOPAR, conciliando plantões no
           hospital com estudos e projetos de código.
         </p>
@@ -246,8 +253,7 @@ export default function About() {
         </div>
       </div>
 
-      <div className={`${styles.side} reveal from-right ${visible ? 'visible' : ''}`}>
-      <div className={styles.badgeWrap}>
+      <div className={`${styles.badgeWrap} reveal from-right ${visible ? 'visible' : ''}`}>
         <div className={styles.strap} />
         <div className={styles.badge}>
           <div className={styles.badgeHole} />
@@ -255,7 +261,7 @@ export default function About() {
             <span className={styles.mono}>DA</span>
             <span className={styles.badgeOrg}>dev · eng. software</span>
           </div>
-          <img src={avatar} alt="Daniel Alves" className={styles.badgePhoto} />
+          <img src={avatar} alt="Daniel Alves" width="110" height="110" loading="lazy" className={styles.badgePhoto} />
           <div className={styles.badgeName}>Daniel Alves</div>
           <div className={styles.badgeRole}>Dev Web · Java em formação</div>
           <dl className={styles.badgeFields}>
@@ -267,7 +273,6 @@ export default function About() {
             ))}
           </dl>
         </div>
-      </div>
       </div>
     </section>
   )

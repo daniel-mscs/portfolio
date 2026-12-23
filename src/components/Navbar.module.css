@@ -3,11 +3,11 @@
   top: 0;
   z-index: 100;
   height: 68px;
-  background: rgba(10, 10, 10, 0.78);
+  background: rgba(7, 9, 9, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 0 max(40px, calc((100% - 1200px) / 2));
+  padding: 0 var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -41,27 +41,27 @@
 
 .links {
   display: flex;
-  gap: 32px;
+  gap: 4px;
   list-style: none;
   margin-left: auto;
   margin-right: 28px;
 }
 
 .links a {
-  font-size: 11.5px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  opacity: 0.7;
-  transition: opacity 0.2s, color 0.2s;
+  font-size: 14px;
+  color: var(--text-secondary);
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
 }
 
-.links a:hover { opacity: 1; color: var(--accent); }
+.links a:hover { color: var(--text-primary); }
+.links a[aria-current] { color: var(--accent); background: rgba(110, 231, 183, 0.1); }
 
 .cta {
   background: transparent;
   border: 1px solid var(--border-hover);
-  border-radius: 6px;
+  border-radius: 999px;
   padding: 7px 16px;
   font-size: 13px;
   color: var(--text-primary);
@@ -103,12 +103,12 @@
 .mobileMenu {
   display: none;
   position: fixed;
-  top: 68px;
+  top: 67px;
   left: 0;
   right: 0;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
-  padding: 24px 20px;
+  padding: 24px;
   z-index: 99;
   flex-direction: column;
   gap: 20px;
@@ -138,7 +138,7 @@
 
 .mobileLinks a {
   font-size: 16px;
-  color: var(--text-muted);
+  color: var(--text-primary);
   text-decoration: none;
   transition: color 0.15s;
   font-family: var(--font-mono);
@@ -149,7 +149,7 @@
 .ctaMobile {
   background: transparent;
   border: 1px solid var(--border-hover);
-  border-radius: 6px;
+  border-radius: 999px;
   padding: 10px 16px;
   font-size: 13px;
   color: var(--text-primary);
@@ -164,9 +164,9 @@
 }
 
 /* ── RESPONSIVE ── */
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   .nav {
-    padding: 12px 16px;
+    padding: 12px 24px;
   }
 
   .links { display: none; }
